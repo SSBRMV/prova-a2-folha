@@ -32,6 +32,15 @@ app.MapPost("/api/folha/cadastrar", ([FromBody] Folha folha, [FromServices] AppD
     ctx.SaveChanges();
     return Results.Created($"/api/folha/buscar/{folha.Cpf}/{folha.Mes}/{folha.Ano}", folha);
 });
+// ===== LISTAR =====
+app.MapGet("/api/folha/listar", ([FromServices] AppDataContext ctx) =>
+{
+    var folhas = ctx.Folhas.ToList();
+    if (folhas.Count == 0)
+        return Results.NotFound("Nenhuma folha cadastrada");
+    return Results.Ok(folhas);
+});
+
 
 app.Run();
 
